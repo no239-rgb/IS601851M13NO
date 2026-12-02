@@ -1,0 +1,8 @@
+# Module 13 Reflection
+
+Building a full-stack JWT authentication flow fundamentally shifted how I view the boundary between frontend usability and backend enforcement. Previously, I treated backend schemas and frontend forms almost independently, but debugging silent 422 Unprocessable Entity and 401 Unauthorized responses showed how critical it is for the UI to mirror server rules and surface clear, actionable error messages rather than leaving users guessing.
+
+Implementing client-side validation, such as verifying email structure, minimum password length and complexity, and matching password confirmation fields, provides immediate feedback and prevents unnecessary network round-trips. Storing the returned JWT access token in localStorage and attaching it as a Bearer token in authorization headers allows stateless session management across requests, while server-side Pydantic validation, password hashing, and token signature verification remain the true security boundary.
+Playwright end-to-end tests proved essential for validating the entire stack under realistic browser conditions. Testing both happy-path registrations/logins and negative scenarios (invalid credentials or malformed inputs) confirmed that frontend validation, API status codes, and token storage work seamlessly together.
+
+My biggest hurdles involved environment and dependency drift, specifically Python 3.12 removing distutils needed by legacy aioredis (resolved via setuptools), outdated Playwright browser compatibility on newer Ubuntu environments, and aligning local database containers for E2E runs. Resolving these reinforced the importance of reproducible dependency pins and deterministic CI/CD pipelines.
