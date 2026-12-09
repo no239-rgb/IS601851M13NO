@@ -237,7 +237,16 @@ def update_calculation(
 
     if calculation_update.inputs is not None:
         calculation.inputs = calculation_update.inputs
-        calculation.result = calculation.get_result()
+        try:
+            calculation.result = calculation.get_result()
+        except ValueError as e:
+            # e.g. a division whose new inputs include a zero divisor. Same response
+            # as create_calculation; roll back so the stored calculation is unchanged.
+            db.rollback()
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=str(e)
+            )
     calculation.updated_at = datetime.utcnow()
     db.commit()
     db.refresh(calculation)
