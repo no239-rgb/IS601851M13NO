@@ -40,6 +40,10 @@ Run the PostgreSQL integration and end-to-end tests:
 pytest tests/integration/
 pytest tests/e2e/
 ```
+`tests/e2e/test_auth_ui.py` holds the Playwright browser tests for registration and login (they use the Chromium installed in step 2). To list each browser test by name:
+```bash
+pytest tests/e2e/test_auth_ui.py -v
+```
 Run all tests (Requires Database):
 ```bash
 pytest 
